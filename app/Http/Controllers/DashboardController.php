@@ -10,11 +10,6 @@ class DashboardController extends Controller
 {
     public function index()
     {
-     
-        $userRole = Auth::user()->role;
-
-        return Inertia::render('Dashboard', [
-            'role' => $userRole 
-        ]);
+     return Inertia::render('Dashboard');
     }
 }

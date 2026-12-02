@@ -8,21 +8,38 @@ import StatCards from '@/Components/Dashboard/StatCards';
 import RevenueChart from '@/Components/Dashboard/RevenueChart';
 import MaintenanceList from '@/Components/Dashboard/MaintenanceList';
 import RecentPayments from '@/Components/Dashboard/RecentPayments';
+import EstateSetupOnboarding from './Onboarding/EstateSetupOnboarding';
+import BlockSetupOnboarding from './Onboarding/BlockSetupOnboarding';
+import UnitSetupOnboarding from './Onboarding/UnitSetupOnboarding';
 
 export default function Dashboard() {
-   
-    const { auth } = usePage().props;
+
+    const { auth, workspace } = usePage().props;
     const user = auth.user;
 
+    const activeEstate = workspace.active_estate;
    
-    const showFinancials = ['Admin', 'Manager'].includes(user.role);
+    const showFinancials = ['Admin', 'Manager'].includes(user.role.name);
+
+    if(!activeEstate){
+        return <EstateSetupOnboarding/>;
+    }
+
+    if(activeEstate.blocks_count === 0){
+        return <BlockSetupOnboarding activeEstate={activeEstate} />;
+    }
+
+    if(activeEstate.units_count === 0){
+        return <UnitSetupOnboarding activeEstate={activeEstate} />;
+    }
+
 
     return (
         
         <div className="flex h-screen bg-[#f8f9fa] font-sans overflow-hidden">
             <Head title="Dashboard" />
 
-            <Sidebar userRole={user.role} />
+            <Sidebar/>
 
             <div className="flex-1 flex flex-col min-w-0">
       
@@ -36,6 +53,9 @@ export default function Dashboard() {
                                 <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Overview</h1>
                                 <p className="text-sm text-gray-500 mt-1">
                                    Welcome back, {user?.first_name || 'Admin'}. Here is what's happening today.
+                                </p>
+                                <p>
+                                    {/* {JSON.stringify(usePage().props)} */}
                                 </p>
                             </div>
                             
@@ -52,7 +72,7 @@ export default function Dashboard() {
                             
                             <div className={`space-y-6 ${showFinancials ? 'lg:col-span-8' : 'lg:col-span-12'}`}>
                                 {showFinancials && <RevenueChart />}
-                                <MaintenanceList role={user.role} />
+                                <MaintenanceList role={user.role.name} />
                             </div>
 
                             {showFinancials && (

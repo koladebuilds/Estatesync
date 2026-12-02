@@ -166,7 +166,7 @@ export default function RegisterForm({ data, setData, submit, errors, processing
                         
 <button
     type="button"
-    onClick={() => setData('account_type', 'individual')} // Updates Inertia form data
+    onClick={() => setData('account_type', 'individual')} 
     className={`relative p-4 rounded-lg border text-left transition-all ${
         data.account_type === 'individual' ? 'border-gray-900 bg-gray-50' : 'border-gray-200 hover:border-gray-300 bg-white'
     }`}
@@ -184,7 +184,7 @@ export default function RegisterForm({ data, setData, submit, errors, processing
 
 <button
     type="button"
-    onClick={() => setData('account_type', 'company')} // Updates Inertia form data
+    onClick={() => setData('account_type', 'company')} 
     className={`relative p-4 rounded-lg border text-left transition-all ${
         data.account_type === 'company' ? 'border-gray-900 bg-gray-50' : 'border-gray-200 hover:border-gray-300 bg-white'
     }`}

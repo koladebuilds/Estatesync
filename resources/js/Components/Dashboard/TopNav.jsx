@@ -58,7 +58,7 @@ export default function TopNav({ user }) {
                         </div>
                         <div className="hidden md:block text-left">
                             <p className="text-sm font-bold text-gray-900 leading-tight">{user?.first_name} {user?.last_name}</p>
-                            <p className="text-xs text-gray-500 capitalize">{user?.role || 'Admin'}</p>
+                            <p className="text-xs text-gray-500 capitalize">{user?.role?.name}</p>
                         </div>
                        
                         <ChevronDown className={`w-4 h-4 text-gray-400 transition-transform duration-200 hidden md:block ${isDropdownOpen ? 'rotate-180' : ''}`} />

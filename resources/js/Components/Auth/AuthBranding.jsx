@@ -7,7 +7,8 @@ import {
 } from '@heroicons/react/24/outline';
 import { StarIcon as StarIconSolid } from '@heroicons/react/20/solid';
 
-export default function AuthBranding() {
+export default function AuthBranding({ mode = 'signup'}) {
+     const isLoginMode = mode === 'login';
     const features = [
         {
             icon: <ShieldCheckIcon className="h-6 w-6 text-gray-700" />,
@@ -29,19 +30,23 @@ export default function AuthBranding() {
     return (
         <div className="h-full flex flex-col justify-between px-8 lg:px-16 py-12 relative overflow-hidden">
             
-            <div className="max-w-lg z-10">
-              
+           <div className="max-w-lg z-10">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gray-200 bg-white mb-6 shadow-sm">
                     <UserGroupIcon className="h-4 w-4 text-gray-500" />
-                    <span className="text-xs font-semibold text-gray-700">Join EstateSync</span>
+                    <span className="text-xs font-semibold text-gray-700">
+                        {isLoginMode ? 'Welcome Back' : 'Join EstateSync'}
+                    </span>
                 </div>
 
-               
                 <h1 className="text-3xl lg:text-4xl font-bold text-gray-900 leading-tight mb-4">
-                    Create your account and start managing estates effortlessly
+                    {isLoginMode 
+                        ? 'Sign in to your EstateSync account' 
+                        : 'Create your account and start managing estates effortlessly'}
                 </h1>
                 <p className="text-gray-600 text-base leading-relaxed mb-10">
-                    Streamline property management, track payments, handle maintenance, and keep your community connected in one place.
+                    {isLoginMode 
+                        ? 'Access your dashboard to manage properties, tenants, payments, and estate operations in one place.'
+                        : 'Streamline property management, track payments, handle maintenance, and keep your community connected in one place.'}
                 </p>
 
                 

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
@@ -57,3 +58,26 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+=======
+EstateSync is a full-stack Property Management System (PMS) designed to streamline real estate operations. By moving away from traditional PHP architectures, this project leverages Inertia.js to create a seamless, "Single Page Application" feel while maintaining the robust security of a Laravel backend.
+
+ Key Features
+Role-Based Access Control (RBAC): Custom dashboards for Admins, Managers, and Tenants.
+
+Financial Intelligence: Dynamic revenue charting and payment tracking.
+
+Maintenance Pipeline: Real-time status updates for property upkeep.
+
+Modern UI: A fully responsive, liquid-grid interface built with Tailwind CSS and Headless UI.
+
+ The Tech Stack
+Backend: Laravel 11+ (PHP 8.2)
+
+Frontend: React 18+ with Vite
+
+Bridge: Inertia.js (The "Classic PHP to Modern JS" connector)
+
+Styling: Tailwind CSS
+
+Database: MySQL
+>>>>>>> bc340c74d4ce1684a70f1b70c8448d12087f2564
