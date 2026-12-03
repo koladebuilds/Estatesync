@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, usePage } from '@inertiajs/react';
 import { Building2, Menu, X, ArrowRight, Sun, Moon } from 'lucide-react';
+import { toggleTheme } from '@/utils/theme';
 
 const navLinks = [
     { label: 'Features', href: '#features' },
@@ -19,12 +20,9 @@ export default function Navbar() {
 
     const closeMobileMenu = () => setIsMobileMenuOpen(false);
 
-    function toggleTheme() {
-        const nextIsDark = !isDark;
-        document.documentElement.classList.toggle('dark', nextIsDark);
-        localStorage.setItem('estatesync-theme', nextIsDark ? 'dark' : 'light');
-        setIsDark(nextIsDark);
-    }
+    const handleToggleTheme = () => {
+        setIsDark(toggleTheme());
+    };
 
     return (
         <header className="fixed top-0 inset-x-0 z-50 bg-surface/90 backdrop-blur-md border-b border-line">
@@ -60,15 +58,15 @@ export default function Navbar() {
                     <div className="hidden md:flex items-center gap-3">
                         <button
                             type="button"
-                            onClick={toggleTheme}
+                            onClick={handleToggleTheme}
                             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
                             title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
                             className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-surface text-ink-muted hover:bg-surface-muted hover:text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                         >
                             {isDark ? (
-                                <Sun className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                                <Sun className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                             ) : (
-                                <Moon className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                                <Moon className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                             )}
                         </button>
 
@@ -101,15 +99,15 @@ export default function Navbar() {
                     <div className="md:hidden flex items-center gap-2">
                         <button
                             type="button"
-                            onClick={toggleTheme}
+                            onClick={handleToggleTheme}
                             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
                             title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                            className="inline-flex items-center justify-center rounded-xl border border-line bg-surface p-2 text-ink-muted hover:bg-surface-muted hover:text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface text-ink-muted hover:bg-surface-muted hover:text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface"
                         >
                             {isDark ? (
-                                <Sun className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                                <Sun className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                             ) : (
-                                <Moon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                                <Moon className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                             )}
                         </button>
 

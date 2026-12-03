@@ -1,10 +1,8 @@
-
 import React from 'react';
-import { Head, Link, useForm } from '@inertiajs/react';
-import AuthHeader from '@/Components/Auth/AuthHeader'; 
+import { Head, useForm } from '@inertiajs/react';
+import AuthHeader from '@/Components/Auth/AuthHeader';
 import AuthBranding from '@/Components/Auth/AuthBranding';
-import RegisterForm from '@/Components/Auth/RegisterForm'; 
-import Footer from '@/Components/Landing/Footer';
+import RegisterForm from '@/Components/Auth/RegisterForm';
 
 export default function Register() {
     const { data, setData, post, processing, errors, reset } = useForm({
@@ -25,32 +23,30 @@ export default function Register() {
     };
 
     return (
-        <div className="min-h-screen bg-white text-slate-900 font-sans antialiased flex flex-col">
-            <Head title="Create your account - EstateSync" />
+        <div className="min-h-screen bg-canvas text-ink grid grid-cols-1 lg:grid-cols-12 selection:bg-brass/20 selection:text-ink">
+            <Head title="Create your account — EstateSync" />
 
-            <AuthHeader />
-
-            <div className="flex-1 grid grid-cols-1 lg:grid-cols-2">
-                
-                <div className="hidden lg:block bg-slate-50 border-r border-slate-200">
-                    <AuthBranding />
-                </div>
-
-                <div className="w-full flex items-center justify-center p-6 sm:p-12">
-                    <div className="w-full max-w-md">
-                        <RegisterForm 
-                            data={data}
-                            setData={setData}
-                            submit={submit}
-                            errors={errors}
-                            processing={processing}
-                        />
-                    </div>
-                </div>
-                
+            <div className="hidden lg:block lg:col-span-5 lg:sticky lg:top-0 lg:h-screen">
+                <AuthBranding mode="register" />
             </div>
 
-            <Footer/>
+            <div className="lg:col-span-7 bg-canvas text-ink min-h-screen flex flex-col justify-between px-6 py-6 sm:px-10">
+                <AuthHeader mode="register" />
+
+                <main className="my-auto py-8 w-full max-w-md mx-auto">
+                    <RegisterForm
+                        data={data}
+                        setData={setData}
+                        submit={submit}
+                        errors={errors}
+                        processing={processing}
+                    />
+                </main>
+
+                <footer className="text-center text-xs text-ink-muted">
+                    &copy; {new Date().getFullYear()} EstateSync · Built for Nigerian Estates
+                </footer>
+            </div>
         </div>
     );
 }

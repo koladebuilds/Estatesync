@@ -1,29 +1,58 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from '@inertiajs/react';
-import { BuildingOffice2Icon } from '@heroicons/react/24/outline';
+import { Building2, Moon, Sun } from 'lucide-react';
+import { toggleTheme } from '@/utils/theme';
 
-export default function AuthHeader({ mode = 'signup' }) {
+export default function AuthHeader({ mode = 'register' }) {
     const isLoginMode = mode === 'login';
+    const [isDark, setIsDark] = useState(
+        () => typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+    );
+
+    const handleToggleTheme = () => {
+        setIsDark(toggleTheme());
+    };
 
     return (
-        <header className="w-full border-b border-gray-200 bg-white z-10 flex items-center justify-between px-6 py-4 lg:px-12">
-            <Link href="/" className="flex items-center gap-2">
-                <BuildingOffice2Icon className="h-7 w-7 text-gray-900" />
-                <span className="text-xl font-bold text-gray-900 tracking-tight">
+        <header className="w-full flex items-center justify-between gap-4">
+            <Link
+                href="/"
+                className="lg:hidden inline-flex items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            >
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-anchor text-brass shadow-sm ring-1 ring-brass/25">
+                    <Building2 className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                </span>
+                <span className="font-display text-lg font-bold tracking-tight text-ink">
                     EstateSync
                 </span>
             </Link>
 
-            <div className="flex items-center gap-4">
-                <span className="text-sm font-medium text-gray-500 hidden sm:block">
-                    {isLoginMode ? "Don't have an account?" : "Already have an account?"}
-                </span>
-                <Link 
-                    href={isLoginMode ? route('register') : route('login')} 
-                    className="text-sm font-semibold text-gray-900 border border-gray-300 rounded-md px-5 py-2 hover:bg-gray-50 transition-colors"
+            <div className="ml-auto flex items-center gap-3">
+                <div className="flex items-center gap-1.5 text-sm">
+                    <span className="hidden sm:inline text-ink-muted">
+                        {isLoginMode ? 'New to EstateSync?' : 'Already have an account?'}
+                    </span>
+                    <Link
+                        href={isLoginMode ? route('register') : route('login')}
+                        className="rounded-lg px-2 py-1 font-semibold text-ink hover:text-brass transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                    >
+                        {isLoginMode ? 'Start free trial' : 'Sign in'}
+                    </Link>
+                </div>
+
+                <button
+                    type="button"
+                    onClick={handleToggleTheme}
+                    aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                    title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-line bg-surface text-ink-muted hover:bg-surface-muted hover:text-ink transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
                 >
-                    {isLoginMode ? 'Sign up' : 'Log in'}
-                </Link>
+                    {isDark ? (
+                        <Sun className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                    ) : (
+                        <Moon className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                    )}
+                </button>
             </div>
         </header>
     );

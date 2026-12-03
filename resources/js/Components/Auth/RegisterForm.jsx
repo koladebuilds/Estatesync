@@ -1,234 +1,287 @@
 import React, { useState } from 'react';
-import { Link } from '@inertiajs/react';
-import { 
-    UserIcon, 
-    EnvelopeIcon, 
-    PhoneIcon, 
-    LockClosedIcon,
-    EyeSlashIcon,
-    BuildingOfficeIcon
-} from '@heroicons/react/24/outline';
+import { Building2, Eye, EyeOff, Loader2, User } from 'lucide-react';
 import InputError from '@/Components/InputError';
-import { GoogleIcon, AppleIcon } from '@/Components/Icons';
+import { GoogleIcon } from '@/Components/Icons';
+import { getInputClasses } from '@/utils/formStyles';
+
+const accountTypes = [
+    {
+        value: 'individual',
+        label: 'Individual',
+        description: 'For landlords or solo property owners',
+        icon: User,
+    },
+    {
+        value: 'company',
+        label: 'Company / Agency',
+        description: 'For estate management teams & firms',
+        icon: Building2,
+    },
+];
 
 export default function RegisterForm({ data, setData, submit, errors, processing }) {
-    const [accountType, setAccountType] = useState('individual');
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     return (
-        <div className="w-full max-w-[500px] mx-auto py-12">
-            <div className="mb-8">
-                <h2 className="text-3xl font-bold text-gray-900">Create your account</h2>
-                <p className="text-gray-500 mt-2 text-sm">Fill in the details below to get started.</p>
+        <div className="w-full">
+            <div className="mb-5">
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+                    Create your account
+                </h2>
+                <p className="mt-1 text-sm text-ink-muted">
+                    Start your 14-day free trial. No credit card required.
+                </p>
             </div>
 
-           
-            <div className="space-y-3 mb-6">
-                <button type="button" className="w-full flex items-center justify-center gap-2 py-2.5 border border-gray-300 rounded-lg text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
-                    <GoogleIcon className="h-5 w-5"/>
-                    Sign up with Google
-                </button>
-                <button type="button" className="w-full flex items-center justify-center gap-2 py-2.5 border border-gray-300 rounded-lg text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
-                    
-                   <AppleIcon className="h-5 w-5"/>
-                    Sign up with Apple
-                </button>
+            <button
+                type="button"
+                className="w-full inline-flex items-center justify-center gap-2.5 rounded-xl border border-line bg-surface px-4 py-2.5 text-sm font-semibold text-ink shadow-sm hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            >
+                <GoogleIcon className="h-4 w-4" />
+                <span>Sign up with Google</span>
+            </button>
+
+            <div className="relative my-4 flex items-center">
+                <div className="flex-grow border-t border-line" />
+                <span className="mx-3 flex-shrink-0 bg-canvas px-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                    or register with email
+                </span>
+                <div className="flex-grow border-t border-line" />
             </div>
 
-            <div className="relative flex items-center py-5">
-                <div className="flex-grow border-t border-gray-200"></div>
-                <span className="flex-shrink-0 mx-4 text-gray-400 text-xs font-semibold tracking-wider">OR</span>
-                <div className="flex-grow border-t border-gray-200"></div>
-            </div>
-
-            <form onSubmit={submit} className="space-y-5">
-                
-                
-                <div>
-                    <label className="block text-sm font-semibold text-gray-900 mb-1.5">First Name</label>
-                    <div className="relative">
-                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <UserIcon className="h-5 w-5 text-gray-400" />
-                        </div>
+            <form onSubmit={submit} className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label
+                            htmlFor="register-first-name"
+                            className="block text-xs font-semibold text-ink mb-1.5"
+                        >
+                            First name
+                        </label>
                         <input
+                            id="register-first-name"
+                            name="first_name"
                             type="text"
+                            autoComplete="given-name"
                             value={data.first_name}
                             onChange={(e) => setData('first_name', e.target.value)}
-                            placeholder="Enter your firstname"
-                            className="block w-full pl-10 py-2.5 border border-gray-300 rounded-lg focus:ring-gray-900 focus:border-gray-900 sm:text-sm"
+                            placeholder="Chinedu"
+                            disabled={processing}
+                            aria-invalid={Boolean(errors.first_name)}
+                            className={getInputClasses(Boolean(errors.first_name), '!py-2.5')}
                             required
                         />
+                        <InputError message={errors.first_name} className="mt-1.5" />
                     </div>
-                    <InputError message={errors.first_name} className="mt-2" />
-                </div>
 
-                <div>
-                    <label className="block text-sm font-semibold text-gray-900 mb-1.5">Last Name</label>
-                    <div className="relative">
-                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <UserIcon className="h-5 w-5 text-gray-400" />
-                        </div>
+                    <div>
+                        <label
+                            htmlFor="register-last-name"
+                            className="block text-xs font-semibold text-ink mb-1.5"
+                        >
+                            Last name
+                        </label>
                         <input
+                            id="register-last-name"
+                            name="last_name"
                             type="text"
+                            autoComplete="family-name"
                             value={data.last_name}
                             onChange={(e) => setData('last_name', e.target.value)}
-                            placeholder="Enter your lastname"
-                            className="block w-full pl-10 py-2.5 border border-gray-300 rounded-lg focus:ring-gray-900 focus:border-gray-900 sm:text-sm"
+                            placeholder="Okafor"
+                            disabled={processing}
+                            aria-invalid={Boolean(errors.last_name)}
+                            className={getInputClasses(Boolean(errors.last_name), '!py-2.5')}
                             required
                         />
-                    </div>
-                    <InputError message={errors.last_name} className="mt-2" />
-                </div>
-
-              
-                <div>
-                    <label className="block text-sm font-semibold text-gray-900 mb-1.5">Email Address</label>
-                    <div className="relative">
-                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <EnvelopeIcon className="h-5 w-5 text-gray-400" />
-                        </div>
-                        <input
-                            type="email"
-                            value={data.email}
-                            onChange={(e) => setData('email', e.target.value)}
-                            placeholder="Enter your email address"
-                            className="block w-full pl-10 py-2.5 border border-gray-300 rounded-lg focus:ring-gray-900 focus:border-gray-900 sm:text-sm"
-                            required
-                        />
-                    </div>
-                    <InputError message={errors.email} className="mt-2" />
-                </div>
-
-               
-                <div>
-                    <label className="block text-sm font-semibold text-gray-900 mb-1.5">Phone Number</label>
-                    <div className="relative">
-                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <PhoneIcon className="h-5 w-5 text-gray-400" />
-                        </div>
-                        <input
-                            type="text"
-                            placeholder="Enter your phone number"
-                            className="block w-full pl-10 py-2.5 border border-gray-300 rounded-lg focus:ring-gray-900 focus:border-gray-900 sm:text-sm"
-                        />
+                        <InputError message={errors.last_name} className="mt-1.5" />
                     </div>
                 </div>
 
-               
                 <div>
-                    <label className="block text-sm font-semibold text-gray-900 mb-1.5">Password</label>
+                    <label
+                        htmlFor="register-email"
+                        className="block text-xs font-semibold text-ink mb-1.5"
+                    >
+                        Work email
+                    </label>
+                    <input
+                        id="register-email"
+                        name="email"
+                        type="email"
+                        autoComplete="email"
+                        value={data.email}
+                        onChange={(e) => setData('email', e.target.value)}
+                        placeholder="manager@estate.ng"
+                        disabled={processing}
+                        aria-invalid={Boolean(errors.email)}
+                        className={getInputClasses(Boolean(errors.email), '!py-2.5')}
+                        required
+                    />
+                    <InputError message={errors.email} className="mt-1.5" />
+                </div>
+
+                <div>
+                    <label
+                        htmlFor="register-password"
+                        className="block text-xs font-semibold text-ink mb-1.5"
+                    >
+                        Password
+                    </label>
                     <div className="relative">
-                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <LockClosedIcon className="h-5 w-5 text-gray-400" />
-                        </div>
                         <input
-                            type="password"
+                            id="register-password"
+                            name="password"
+                            type={showPassword ? 'text' : 'password'}
+                            autoComplete="new-password"
                             value={data.password}
                             onChange={(e) => setData('password', e.target.value)}
-                            placeholder="Create a password"
-                            className="block w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-lg focus:ring-gray-900 focus:border-gray-900 sm:text-sm"
+                            placeholder="Create a strong password"
+                            disabled={processing}
+                            aria-invalid={Boolean(errors.password)}
+                            className={getInputClasses(Boolean(errors.password), '!py-2.5 pr-11')}
                             required
                         />
-                        <div className="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer">
-                            <EyeSlashIcon className="h-5 w-5 text-gray-400 hover:text-gray-600" />
-                        </div>
+                        <button
+                            type="button"
+                            onClick={() => setShowPassword((visible) => !visible)}
+                            aria-label={showPassword ? 'Hide password' : 'Show password'}
+                            className="absolute inset-y-0 right-0 flex items-center justify-center px-3.5 text-ink-muted hover:text-ink transition-colors rounded-r-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand"
+                        >
+                            {showPassword ? (
+                                <EyeOff className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                            ) : (
+                                <Eye className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                            )}
+                        </button>
                     </div>
-                    <p className="mt-1 text-xs text-gray-500">Use 8+ characters with a mix of letters, numbers & symbols</p>
-                    <InputError message={errors.password} className="mt-2" />
+                    <p className="mt-1.5 text-xs text-ink-muted">
+                        Use 8+ characters with letters, numbers, and symbols.
+                    </p>
+                    <InputError message={errors.password} className="mt-1.5" />
                 </div>
 
-               
                 <div>
-                    <label className="block text-sm font-semibold text-gray-900 mb-1.5">Confirm Password</label>
+                    <label
+                        htmlFor="register-password-confirmation"
+                        className="block text-xs font-semibold text-ink mb-1.5"
+                    >
+                        Confirm password
+                    </label>
                     <div className="relative">
-                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <LockClosedIcon className="h-5 w-5 text-gray-400" />
-                        </div>
                         <input
-                            type="password"
+                            id="register-password-confirmation"
+                            name="password_confirmation"
+                            type={showConfirmPassword ? 'text' : 'password'}
+                            autoComplete="new-password"
                             value={data.password_confirmation}
                             onChange={(e) => setData('password_confirmation', e.target.value)}
-                            placeholder="Confirm your password"
-                            className="block w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-lg focus:ring-gray-900 focus:border-gray-900 sm:text-sm"
+                            placeholder="Re-enter your password"
+                            disabled={processing}
+                            aria-invalid={Boolean(errors.password_confirmation)}
+                            className={getInputClasses(Boolean(errors.password_confirmation), '!py-2.5 pr-11')}
                             required
                         />
-                        <div className="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer">
-                            <EyeSlashIcon className="h-5 w-5 text-gray-400 hover:text-gray-600" />
-                        </div>
+                        <button
+                            type="button"
+                            onClick={() => setShowConfirmPassword((visible) => !visible)}
+                            aria-label={
+                                showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'
+                            }
+                            className="absolute inset-y-0 right-0 flex items-center justify-center px-3.5 text-ink-muted hover:text-ink transition-colors rounded-r-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand"
+                        >
+                            {showConfirmPassword ? (
+                                <EyeOff className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                            ) : (
+                                <Eye className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                            )}
+                        </button>
                     </div>
-                    <InputError message={errors.password_confirmation} className="mt-2" />
+                    <InputError message={errors.password_confirmation} className="mt-1.5" />
                 </div>
 
-               
-                <div>
-                    <label className="block text-sm font-semibold text-gray-900 mb-2">Account Type</label>
-                    <div className="grid grid-cols-2 gap-4">
-                        
-                        
-<button
-    type="button"
-    onClick={() => setData('account_type', 'individual')} 
-    className={`relative p-4 rounded-lg border text-left transition-all ${
-        data.account_type === 'individual' ? 'border-gray-900 bg-gray-50' : 'border-gray-200 hover:border-gray-300 bg-white'
-    }`}
->
-    <div className="flex justify-between items-start mb-2">
-        <UserIcon className="h-6 w-6 text-gray-900" />
-        <div className={`h-4 w-4 rounded-full border flex items-center justify-center ${data.account_type === 'individual' ? 'border-gray-900' : 'border-gray-300'}`}>
-            {data.account_type === 'individual' && <div className="h-2 w-2 bg-gray-900 rounded-full"></div>}
-        </div>
-    </div>
-    <div className="font-semibold text-sm text-gray-900">Individual</div>
-    <div className="text-xs text-gray-500 mt-1">For landlords or individual property owners</div>
-</button>
-
-
-<button
-    type="button"
-    onClick={() => setData('account_type', 'company')} 
-    className={`relative p-4 rounded-lg border text-left transition-all ${
-        data.account_type === 'company' ? 'border-gray-900 bg-gray-50' : 'border-gray-200 hover:border-gray-300 bg-white'
-    }`}
->
-    <div className="flex justify-between items-start mb-2">
-        <BuildingOfficeIcon className="h-6 w-6 text-gray-900" />
-        <div className={`h-4 w-4 rounded-full border flex items-center justify-center ${data.account_type === 'company' ? 'border-gray-900' : 'border-gray-300'}`}>
-            {data.account_type === 'company' && <div className="h-2 w-2 bg-gray-900 rounded-full"></div>}
-        </div>
-    </div>
-    <div className="font-semibold text-sm text-gray-900">Company / Agency</div>
-    <div className="text-xs text-gray-500 mt-1">For estate management companies and teams</div>
-</button>
+                <fieldset>
+                    <legend className="block text-xs font-semibold text-ink mb-2">
+                        Account type
+                    </legend>
+                    <div className="grid grid-cols-2 gap-3">
+                        {accountTypes.map((option) => {
+                            const Icon = option.icon;
+                            const isSelected = data.account_type === option.value;
+                            return (
+                                <button
+                                    key={option.value}
+                                    type="button"
+                                    onClick={() => setData('account_type', option.value)}
+                                    disabled={processing}
+                                    aria-pressed={isSelected}
+                                    className={`rounded-xl border p-3.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas ${
+                                        isSelected
+                                            ? 'border-ink bg-surface-muted/70 ring-1 ring-ink/15'
+                                            : 'border-line bg-surface hover:bg-surface-muted/40'
+                                    }`}
+                                >
+                                    <div className="flex items-center justify-between gap-2">
+                                        <Icon
+                                            className={`h-4 w-4 ${
+                                                isSelected ? 'text-brass' : 'text-ink-muted'
+                                            }`}
+                                            strokeWidth={1.75}
+                                            aria-hidden="true"
+                                        />
+                                        <span
+                                            className={`flex h-4 w-4 items-center justify-center rounded-full border ${
+                                                isSelected ? 'border-ink' : 'border-line'
+                                            }`}
+                                        >
+                                            {isSelected && (
+                                                <span className="h-2 w-2 rounded-full bg-brass" />
+                                            )}
+                                        </span>
+                                    </div>
+                                    <p className="mt-2.5 text-xs font-semibold text-ink">
+                                        {option.label}
+                                    </p>
+                                    <p className="mt-0.5 text-[11px] leading-snug text-ink-muted">
+                                        {option.description}
+                                    </p>
+                                </button>
+                            );
+                        })}
                     </div>
-                </div>
+                    <InputError message={errors.account_type} className="mt-1.5" />
+                </fieldset>
 
-               
-                <div className="flex items-start mt-6">
-                    <div className="flex items-center h-5">
-                        <input
-                            id="terms"
-                            type="checkbox"
-                            className="w-4 h-4 border border-gray-300 rounded bg-white focus:ring-3 focus:ring-gray-300 text-gray-900"
-                            required
-                        />
-                    </div>
-                    <label htmlFor="terms" className="ml-3 text-sm font-medium text-gray-900">
-                        I agree to the <a href="#" className="underline">Terms of Service</a> and <a href="#" className="underline">Privacy Policy</a>
+                <div className="flex items-start pt-1">
+                    <input
+                        id="register-terms"
+                        name="terms"
+                        type="checkbox"
+                        disabled={processing}
+                        required
+                        className="mt-0.5 h-4 w-4 rounded border-line bg-surface text-brand focus:ring-2 focus:ring-brand/25 focus:ring-offset-0 cursor-pointer [color-scheme:light] dark:[color-scheme:dark]"
+                    />
+                    <label
+                        htmlFor="register-terms"
+                        className="ml-2.5 text-xs leading-relaxed text-ink-muted cursor-pointer select-none"
+                    >
+                        I agree to the{' '}
+                        <span className="font-medium text-ink">Terms of Service</span> and{' '}
+                        <span className="font-medium text-ink">Privacy Policy</span>.
                     </label>
                 </div>
 
-           
-                <button 
-                    type="submit" 
+                <button
+                    type="submit"
                     disabled={processing}
-                    className="w-full py-3 px-4 bg-[#1e2329] hover:bg-black text-white text-sm font-semibold rounded-lg shadow transition-colors mt-4"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-brand-ink shadow-sm hover:bg-brand-hover transition-colors disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
                 >
-                    Create Account
+                    {processing && (
+                        <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} aria-hidden="true" />
+                    )}
+                    <span>{processing ? 'Creating account...' : 'Create Account'}</span>
                 </button>
-
-                <p className="text-center text-xs text-gray-500 mt-4">
-                    By creating an account, you agree to our <a href="#" className="underline">Terms and Conditions</a>.
-                </p>
-
             </form>
         </div>
     );

@@ -1,135 +1,158 @@
-import React from 'react';
-import { EnvelopeIcon, LockClosedIcon, EyeSlashIcon, ShieldCheckIcon, ArrowRightIcon } from '@heroicons/react/24/outline';
-
-import InputError from '@/Components/InputError';
-import { GoogleIcon, AppleIcon } from '@/Components/Icons';
+import React, { useState } from 'react';
 import { Link } from '@inertiajs/react';
+import { CheckCircle2, Eye, EyeOff, Loader2 } from 'lucide-react';
+import InputError from '@/Components/InputError';
+import { GoogleIcon } from '@/Components/Icons';
+import { getInputClasses } from '@/utils/formStyles';
 
-export default function LoginForm({ data, setData, submit, errors, processing }) {
+export default function LoginForm({
+    data,
+    setData,
+    submit,
+    errors,
+    processing,
+    status,
+    canResetPassword = true,
+}) {
+    const [showPassword, setShowPassword] = useState(false);
+
     return (
-        <div className="w-full max-w-[500px] mx-auto py-12">
-            <div className="mb-8">
-                <h2 className="text-3xl font-bold text-gray-900">Welcome back</h2>
-                <p className="text-gray-500 mt-2 text-sm">Please enter your details to sign in.</p>
+        <div className="w-full">
+            <div className="mb-7">
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+                    Welcome back
+                </h2>
+                <p className="mt-2 text-sm text-ink-muted">
+                    Enter your credentials to access your estate workspace.
+                </p>
             </div>
 
-            {/* Reused Social Button Elements */}
-            <div className="space-y-3 mb-6">
-                <button type="button" className="w-full flex items-center justify-center gap-2 py-2.5 border border-gray-300 rounded-lg text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
-                    <GoogleIcon className="h-5 w-5"/>
-                    Continue with Google
-                </button>
-                <button type="button" className="w-full flex items-center justify-center gap-2 py-2.5 border border-gray-300 rounded-lg text-sm font-semibold text-gray-700 hover:bg-gray-50 transition-colors">
-                    <AppleIcon className="h-5 w-5"/>
-                    Continue with Apple
-                </button>
-            </div>
+            {status && (
+                <div
+                    role="status"
+                    className="mb-6 flex items-center gap-2.5 rounded-xl bg-signal/10 px-4 py-3 text-xs font-medium text-signal ring-1 ring-inset ring-signal/25"
+                >
+                    <CheckCircle2 className="h-4 w-4 flex-shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    <span>{status}</span>
+                </div>
+            )}
 
-            <div className="relative flex items-center py-5">
-                <div className="flex-grow border-t border-gray-200"></div>
-                <span className="flex-shrink-0 mx-4 text-gray-400 text-xs font-semibold tracking-wider">OR</span>
-                <div className="flex-grow border-t border-gray-200"></div>
+            <button
+                type="button"
+                className="w-full inline-flex items-center justify-center gap-2.5 rounded-xl border border-line bg-surface px-4 py-3 text-sm font-semibold text-ink shadow-sm hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            >
+                <GoogleIcon className="h-4 w-4" />
+                <span>Continue with Google</span>
+            </button>
+
+            <div className="relative my-6 flex items-center">
+                <div className="flex-grow border-t border-line" />
+                <span className="mx-3 flex-shrink-0 bg-canvas px-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+                    or continue with email
+                </span>
+                <div className="flex-grow border-t border-line" />
             </div>
 
             <form onSubmit={submit} className="space-y-5">
-                {/* Email Input */}
                 <div>
-                    <label className="block text-sm font-semibold text-gray-900 mb-1.5">Email Address</label>
-                    <div className="relative">
-                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <EnvelopeIcon className="h-5 w-5 text-gray-400" />
-                        </div>
-                        <input
-                            type="email"
-                            value={data.email}
-                            onChange={(e) => setData('email', e.target.value)}
-                            placeholder="Enter your email address"
-                            className="block w-full pl-10 py-2.5 border border-gray-300 rounded-lg focus:ring-gray-900 focus:border-gray-900 sm:text-sm"
-                            required
-                        />
-                    </div>
-                    <InputError message={errors.email} className="mt-2" />
+                    <label
+                        htmlFor="login-email"
+                        className="block text-xs font-semibold text-ink mb-1.5"
+                    >
+                        Email address
+                    </label>
+                    <input
+                        id="login-email"
+                        name="email"
+                        type="email"
+                        autoComplete="email"
+                        value={data.email}
+                        onChange={(e) => setData('email', e.target.value)}
+                        placeholder="manager@estate.ng"
+                        disabled={processing}
+                        aria-invalid={Boolean(errors.email)}
+                        className={getInputClasses(Boolean(errors.email))}
+                        required
+                    />
+                    <InputError message={errors.email} className="mt-1.5" />
                 </div>
 
-                {/* Password Input */}
                 <div>
-                    <label className="block text-sm font-semibold text-gray-900 mb-1.5">Password</label>
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <label
+                            htmlFor="login-password"
+                            className="block text-xs font-semibold text-ink"
+                        >
+                            Password
+                        </label>
+                        {canResetPassword && (
+                            <Link
+                                href={route('password.request')}
+                                className="text-xs font-semibold text-ink-muted hover:text-ink transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+                            >
+                                Forgot password?
+                            </Link>
+                        )}
+                    </div>
                     <div className="relative">
-                        <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                            <LockClosedIcon className="h-5 w-5 text-gray-400" />
-                        </div>
                         <input
-                            type="password"
+                            id="login-password"
+                            name="password"
+                            type={showPassword ? 'text' : 'password'}
+                            autoComplete="current-password"
                             value={data.password}
                             onChange={(e) => setData('password', e.target.value)}
                             placeholder="Enter your password"
-                            className="block w-full pl-10 pr-10 py-2.5 border border-gray-300 rounded-lg focus:ring-gray-900 focus:border-gray-900 sm:text-sm"
+                            disabled={processing}
+                            aria-invalid={Boolean(errors.password)}
+                            className={getInputClasses(Boolean(errors.password), 'pr-11')}
                             required
                         />
-                        <div className="absolute inset-y-0 right-0 pr-3 flex items-center cursor-pointer">
-                            <EyeSlashIcon className="h-5 w-5 text-gray-400 hover:text-gray-600" />
-                        </div>
+                        <button
+                            type="button"
+                            onClick={() => setShowPassword((visible) => !visible)}
+                            aria-label={showPassword ? 'Hide password' : 'Show password'}
+                            className="absolute inset-y-0 right-0 flex items-center justify-center px-3.5 text-ink-muted hover:text-ink transition-colors rounded-r-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand"
+                        >
+                            {showPassword ? (
+                                <EyeOff className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                            ) : (
+                                <Eye className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                            )}
+                        </button>
                     </div>
-                    <InputError message={errors.password} className="mt-2" />
+                    <InputError message={errors.password} className="mt-1.5" />
                 </div>
 
-                {/* Remember Me & Forgot Password Utilities */}
-                <div className="flex items-center justify-between mt-4">
-                    <div className="flex items-center">
-                        <input
-                            id="remember_me"
-                            type="checkbox"
-                            checked={data.remember}
-                            onChange={(e) => setData('remember', e.target.checked)}
-                            className="w-4 h-4 border border-gray-300 rounded bg-white focus:ring-3 focus:ring-gray-300 text-gray-900"
-                        />
-                        <label htmlFor="remember_me" className="ml-2 text-sm font-medium text-gray-900 cursor-pointer">
-                            Remember me
-                        </label>
-                    </div>
-                    <Link href="/forgot-password" className="text-sm font-medium text-gray-900 underline hover:text-black">
-    Forgot password?
-</Link>
+                <div className="flex items-center">
+                    <input
+                        id="login-remember"
+                        name="remember"
+                        type="checkbox"
+                        checked={data.remember}
+                        onChange={(e) => setData('remember', e.target.checked)}
+                        disabled={processing}
+                        className="h-4 w-4 rounded border-line bg-surface text-brand focus:ring-2 focus:ring-brand/25 focus:ring-offset-0 cursor-pointer [color-scheme:light] dark:[color-scheme:dark]"
+                    />
+                    <label
+                        htmlFor="login-remember"
+                        className="ml-2.5 text-sm text-ink-muted cursor-pointer select-none"
+                    >
+                        Keep me signed in on this device
+                    </label>
                 </div>
 
-                {/* Sign In Trigger Button */}
-                <button 
-                    type="submit" 
+                <button
+                    type="submit"
                     disabled={processing}
-                    className="w-full py-3 px-4 bg-[#1e2329] hover:bg-black text-white text-sm font-semibold rounded-lg shadow transition-colors mt-6"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-brand-ink shadow-sm hover:bg-brand-hover transition-colors disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
                 >
-                    Sign In
+                    {processing && (
+                        <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} aria-hidden="true" />
+                    )}
+                    <span>{processing ? 'Signing in...' : 'Sign in'}</span>
                 </button>
-
-                <div className="mt-8 p-4 bg-gray-50 border border-gray-100 rounded-xl text-center text-xs text-gray-500">
-                    Secure login • Your data is always protected
-                </div>
             </form>
-
-            <div className="mt-8 p-6 bg-gray-50 rounded-2xl border border-gray-100 flex flex-col sm:flex-row items-start sm:items-center gap-4">
-                <div className="flex-shrink-0 h-12 w-12 bg-gray-200/60 rounded-xl flex items-center justify-center">
-                    <ShieldCheckIcon className="h-6 w-6 text-gray-700" />
-                </div>
-                <div className="flex-1">
-                    <h3 className="text-base font-bold text-gray-900">New to EstateSync?</h3>
-                    <p className="text-sm text-gray-500 mt-1">
-                        Create an account to start managing your estates effortlessly.
-                    </p>
-                </div>
-                
-            </div>
-            
-            {/* We place the button outside the flex-row text block so it aligns neatly underneath, or alongside on very wide screens depending on preference. Based on the wireframe, it stacks. */}
-            <div className="mt-4 px-6 pb-6">
-                <Link 
-                    href="/register" 
-                    className="inline-flex items-center gap-2 px-5 py-2.5 border border-gray-300 bg-white rounded-lg text-sm font-semibold text-gray-900 hover:bg-gray-50 transition-colors"
-                >
-                    Create Account
-                    <ArrowRightIcon className="h-4 w-4" />
-                </Link>
-            </div>
-
         </div>
     );
 }

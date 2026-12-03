@@ -1,11 +1,10 @@
 import React from 'react';
-import { useForm, Head } from '@inertiajs/react';
+import { Head, useForm } from '@inertiajs/react';
 import AuthHeader from '@/Components/Auth/AuthHeader';
 import AuthBranding from '@/Components/Auth/AuthBranding';
 import LoginForm from '@/Components/Auth/LoginForm';
-import Footer from '@/Components/Landing/Footer';
 
-export default function Login() {
+export default function Login({ status, canResetPassword = true }) {
     const { data, setData, post, processing, errors, reset } = useForm({
         email: '',
         password: '',
@@ -20,33 +19,32 @@ export default function Login() {
     };
 
     return (
-        <div className="min-h-screen bg-white flex flex-col justify-between">
-            <Head title="Log in" />
-            
-            {/* Header set to login mode */}
-            <AuthHeader mode="login" />
+        <div className="min-h-screen bg-canvas text-ink grid grid-cols-1 lg:grid-cols-12 selection:bg-brass/20 selection:text-ink">
+            <Head title="Sign in — EstateSync" />
 
-            {/* Layout Wrapper Grid */}
-            <div className="flex-1 grid grid-cols-1 lg:grid-cols-2">
-                
-                {/* Reused Left Branding Column */}
-                <div className="hidden lg:block bg-[#fcfcfc] border-r border-gray-100">
-                    <AuthBranding mode="login" />
-                </div>
+            <div className="hidden lg:block lg:col-span-5 lg:sticky lg:top-0 lg:h-screen">
+                <AuthBranding mode="login" />
+            </div>
 
-                {/* Right Interactive Input Column */}
-                <div className="flex justify-center px-6">
-                    <LoginForm 
+            <div className="lg:col-span-7 bg-canvas text-ink min-h-screen flex flex-col justify-between px-6 py-6 sm:px-10">
+                <AuthHeader mode="login" />
+
+                <main className="my-auto py-10 w-full max-w-md mx-auto">
+                    <LoginForm
                         data={data}
                         setData={setData}
                         submit={submit}
                         errors={errors}
                         processing={processing}
+                        status={status}
+                        canResetPassword={canResetPassword}
                     />
-                </div>
-            </div>
+                </main>
 
-              <Footer/>
+                <footer className="text-center text-xs text-ink-muted">
+                    &copy; {new Date().getFullYear()} EstateSync · Built for Nigerian Estates
+                </footer>
+            </div>
         </div>
     );
 }
