@@ -54,18 +54,18 @@ export default function Pricing() {
     return (
         <section
             id="pricing"
-            className="scroll-mt-24 py-24 bg-white"
+            className="scroll-mt-24 py-24 bg-surface"
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
                     <div className="max-w-2xl">
-                        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-700">
+                        <p className="text-xs font-mono font-semibold uppercase tracking-[0.14em] text-brass">
                             Pricing
                         </p>
-                        <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-slate-950">
+                        <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-ink">
                             Transparent Naira pricing that scales with your units
                         </h2>
-                        <p className="mt-4 text-base text-slate-600 leading-relaxed">
+                        <p className="mt-4 text-base text-ink-muted leading-relaxed">
                             Every plan starts with a 14-day free trial. Switch plans or cancel anytime.
                         </p>
                     </div>
@@ -73,16 +73,16 @@ export default function Pricing() {
                     <div
                         role="group"
                         aria-label="Billing cycle"
-                        className="inline-flex items-center rounded-xl bg-slate-100 p-1 border border-slate-200/80 self-start md:self-auto"
+                        className="inline-flex items-center rounded-xl bg-surface-muted p-1 border border-line self-start md:self-auto"
                     >
                         <button
                             type="button"
                             onClick={() => setBillingCycle('monthly')}
                             aria-pressed={!isAnnual}
-                            className={`rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 ${
+                            className={`rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                                 !isAnnual
-                                    ? 'bg-slate-950 text-white shadow-sm'
-                                    : 'text-slate-600 hover:text-slate-950'
+                                    ? 'bg-brand text-brand-ink shadow-sm'
+                                    : 'text-ink-muted hover:text-ink'
                             }`}
                         >
                             Monthly
@@ -91,18 +91,18 @@ export default function Pricing() {
                             type="button"
                             onClick={() => setBillingCycle('annual')}
                             aria-pressed={isAnnual}
-                            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 ${
+                            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface ${
                                 isAnnual
-                                    ? 'bg-slate-950 text-white shadow-sm'
-                                    : 'text-slate-600 hover:text-slate-950'
+                                    ? 'bg-brand text-brand-ink shadow-sm'
+                                    : 'text-ink-muted hover:text-ink'
                             }`}
                         >
                             <span>Annual</span>
                             <span
                                 className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums ${
                                     isAnnual
-                                        ? 'bg-emerald-500/20 text-emerald-400 ring-1 ring-emerald-500/30'
-                                        : 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20'
+                                        ? 'bg-brand-ink/15 text-brand-ink ring-1 ring-inset ring-brand-ink/20'
+                                        : 'bg-brass/10 text-brass ring-1 ring-inset ring-brass/30'
                                 }`}
                             >
                                 Save 20%
@@ -123,20 +123,20 @@ export default function Pricing() {
                                 key={tier.name}
                                 className={`relative rounded-2xl p-8 flex flex-col transition-colors ${
                                     tier.isPopular
-                                        ? 'bg-slate-950 text-white border border-slate-800 shadow-lg'
-                                        : 'bg-white text-slate-950 border border-slate-200/80 shadow-sm'
+                                        ? 'bg-anchor text-anchor-ink border border-brass/25 ring-1 ring-brass/30 shadow-lg'
+                                        : 'bg-surface text-ink border border-line shadow-sm'
                                 }`}
                             >
                                 <div className="flex items-center justify-between gap-3">
                                     <h3
-                                        className={`text-lg font-bold tracking-tight ${
-                                            tier.isPopular ? 'text-white' : 'text-slate-950'
+                                        className={`text-lg font-semibold tracking-tight ${
+                                            tier.isPopular ? 'text-anchor-ink' : 'text-ink'
                                         }`}
                                     >
                                         {tier.name}
                                     </h3>
                                     {tier.isPopular && (
-                                        <span className="inline-flex items-center rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-400 ring-1 ring-emerald-500/30">
+                                        <span className="inline-flex items-center rounded-full bg-brass/15 px-3 py-1 text-xs font-semibold text-brass ring-1 ring-inset ring-brass/30">
                                             Most Popular
                                         </span>
                                     )}
@@ -144,7 +144,7 @@ export default function Pricing() {
 
                                 <p
                                     className={`mt-3 text-sm leading-relaxed ${
-                                        tier.isPopular ? 'text-slate-300' : 'text-slate-600'
+                                        tier.isPopular ? 'text-anchor-muted' : 'text-ink-muted'
                                     }`}
                                 >
                                     {tier.description}
@@ -152,20 +152,20 @@ export default function Pricing() {
 
                                 <div
                                     className={`mt-6 pb-6 border-b ${
-                                        tier.isPopular ? 'border-white/10' : 'border-slate-200/80'
+                                        tier.isPopular ? 'border-anchor-ink/10' : 'border-line'
                                     }`}
                                 >
                                     <div className="flex items-baseline gap-1.5">
                                         <span
                                             className={`text-4xl font-bold tracking-tight tabular-nums ${
-                                                tier.isPopular ? 'text-white' : 'text-slate-950'
+                                                tier.isPopular ? 'text-anchor-ink' : 'text-ink'
                                             }`}
                                         >
                                             {formatNaira(displayMonthly)}
                                         </span>
                                         <span
                                             className={`text-sm font-medium ${
-                                                tier.isPopular ? 'text-slate-400' : 'text-slate-500'
+                                                tier.isPopular ? 'text-anchor-muted' : 'text-ink-muted'
                                             }`}
                                         >
                                             /month
@@ -173,7 +173,7 @@ export default function Pricing() {
                                     </div>
                                     <p
                                         className={`mt-1.5 text-xs tabular-nums ${
-                                            tier.isPopular ? 'text-emerald-400' : 'text-slate-500'
+                                            tier.isPopular ? 'text-brass' : 'text-ink-muted'
                                         }`}
                                     >
                                         {isAnnual
@@ -187,15 +187,11 @@ export default function Pricing() {
                                         <li
                                             key={feature}
                                             className={`flex items-start gap-3 text-sm ${
-                                                tier.isPopular ? 'text-slate-200' : 'text-slate-700'
+                                                tier.isPopular ? 'text-anchor-ink/90' : 'text-ink-muted'
                                             }`}
                                         >
                                             <Check
-                                                className={`h-4 w-4 mt-0.5 flex-shrink-0 ${
-                                                    tier.isPopular
-                                                        ? 'text-emerald-400'
-                                                        : 'text-emerald-600'
-                                                }`}
+                                                className="h-4 w-4 mt-0.5 flex-shrink-0 text-brass"
                                                 strokeWidth={2}
                                                 aria-hidden="true"
                                             />
@@ -206,10 +202,10 @@ export default function Pricing() {
 
                                 <Link
                                     href={route('register')}
-                                    className={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 ${
+                                    className={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${
                                         tier.isPopular
-                                            ? 'bg-emerald-500 text-slate-950 hover:bg-emerald-400 focus-visible:ring-offset-slate-950'
-                                            : 'bg-slate-950 text-white hover:bg-emerald-600'
+                                            ? 'bg-anchor-ink text-anchor hover:opacity-90 focus-visible:ring-brass focus-visible:ring-offset-anchor'
+                                            : 'bg-surface-muted hover:bg-line/70 text-ink border border-line focus-visible:ring-brand focus-visible:ring-offset-surface'
                                     }`}
                                 >
                                     Start 14-Day Free Trial

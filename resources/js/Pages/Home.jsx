@@ -11,7 +11,7 @@ import Footer from '@/Components/Landing/Footer';
 
 export default function Home() {
     return (
-        <div className="min-h-screen bg-[#FAFBFD] text-slate-950 font-sans antialiased selection:bg-emerald-100 selection:text-emerald-950">
+        <div className="min-h-screen bg-canvas text-ink font-sans antialiased selection:bg-brass/20 selection:text-ink">
             <Head title="EstateSync — Estate & Property Management for Nigeria" />
             <Navbar />
             <main>

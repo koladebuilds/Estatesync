@@ -32,17 +32,17 @@ export default function HowItWorks() {
     return (
         <section
             id="how-it-works"
-            className="scroll-mt-24 py-24 bg-slate-50 border-b border-slate-200/80"
+            className="scroll-mt-24 py-24 bg-canvas border-b border-line"
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="max-w-2xl mb-14">
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-700">
+                    <p className="text-xs font-mono font-semibold uppercase tracking-[0.14em] text-brass">
                         How It Works
                     </p>
-                    <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-slate-950">
+                    <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight text-ink">
                         From onboarding to daily estate control in four steps
                     </h2>
-                    <p className="mt-4 text-base text-slate-600 leading-relaxed">
+                    <p className="mt-4 text-base text-ink-muted leading-relaxed">
                         A structured workflow designed to get property managers and security desks running on day one.
                     </p>
                 </div>
@@ -50,33 +50,33 @@ export default function HowItWorks() {
                 <div className="relative">
                     <div
                         aria-hidden="true"
-                        className="hidden lg:block absolute top-11 left-12 right-12 h-px bg-slate-200"
+                        className="hidden lg:block absolute top-11 left-12 right-12 h-px bg-line"
                     />
 
                     <ol className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                         {steps.map((step, index) => (
                             <li
                                 key={step.number}
-                                className="relative rounded-2xl bg-white border border-slate-200/80 p-6 shadow-sm flex flex-col justify-between"
+                                className="relative rounded-2xl bg-surface border border-line p-6 shadow-sm flex flex-col justify-between"
                             >
                                 <div>
                                     <div className="flex items-center justify-between gap-3">
-                                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-slate-950 text-sm font-bold text-emerald-400 tabular-nums shadow-sm">
+                                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-surface-muted border border-line text-sm font-mono font-semibold text-brass tabular-nums">
                                             {step.number}
                                         </span>
                                         {index < steps.length - 1 && (
                                             <ArrowRight
-                                                className="hidden lg:block h-4 w-4 text-slate-300"
+                                                className="hidden lg:block h-4 w-4 text-ink-muted/40"
                                                 strokeWidth={1.75}
                                                 aria-hidden="true"
                                             />
                                         )}
                                     </div>
 
-                                    <h3 className="mt-5 text-lg font-bold tracking-tight text-slate-950">
+                                    <h3 className="mt-5 text-lg font-semibold tracking-tight text-ink">
                                         {step.title}
                                     </h3>
-                                    <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                                    <p className="mt-2 text-sm text-ink-muted leading-relaxed">
                                         {step.description}
                                     </p>
                                 </div>
