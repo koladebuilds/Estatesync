@@ -2,14 +2,24 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\State;
+use App\Models\UnitType;
 use Inertia\Inertia;
-use Illuminate\Support\Facades\Auth; // Brings in the Auth helper
+use Inertia\Response;
 
 class DashboardController extends Controller
 {
-    public function index()
+    public function index(): Response
     {
-     return Inertia::render('Dashboard');
+        return Inertia::render('Dashboard', [
+            'lookups' => [
+                'states' => State::query()
+                    ->orderBy('name')
+                    ->get(['id', 'name']),
+                'unit_types' => UnitType::query()
+                    ->orderBy('name')
+                    ->get(['id', 'name']),
+            ],
+        ]);
     }
 }

@@ -4,12 +4,14 @@ import AuthHeader from '@/Components/Auth/AuthHeader';
 import AuthBranding from '@/Components/Auth/AuthBranding';
 import LoginForm from '@/Components/Auth/LoginForm';
 
-export default function Login({ status, canResetPassword = true }) {
-    const { data, setData, post, processing, errors, reset } = useForm({
+export default function Login({ status, canResetPassword = true, errors: pageErrors = {} }) {
+    const { data, setData, post, processing, errors: formErrors, reset } = useForm({
         email: '',
         password: '',
         remember: false,
     });
+
+    const errors = { ...pageErrors, ...formErrors };
 
     const submit = (e) => {
         e.preventDefault();

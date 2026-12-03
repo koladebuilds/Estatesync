@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from '@inertiajs/react';
-import { CheckCircle2, Eye, EyeOff, Loader2 } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Eye, EyeOff, Loader2 } from 'lucide-react';
 import InputError from '@/Components/InputError';
 import { GoogleIcon } from '@/Components/Icons';
 import { getInputClasses } from '@/utils/formStyles';
@@ -37,13 +37,23 @@ export default function LoginForm({
                 </div>
             )}
 
-            <button
-                type="button"
+            {errors.google && (
+                <div
+                    role="alert"
+                    className="mb-6 flex items-center gap-2.5 rounded-xl bg-rose-500/10 px-4 py-3 text-xs font-medium text-rose-600 dark:text-rose-400 ring-1 ring-inset ring-rose-500/20"
+                >
+                    <AlertCircle className="h-4 w-4 flex-shrink-0" strokeWidth={1.75} aria-hidden="true" />
+                    <span>{errors.google}</span>
+                </div>
+            )}
+
+            <a
+                href={route('auth.google')}
                 className="w-full inline-flex items-center justify-center gap-2.5 rounded-xl border border-line bg-surface px-4 py-3 text-sm font-semibold text-ink shadow-sm hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
             >
                 <GoogleIcon className="h-4 w-4" />
                 <span>Continue with Google</span>
-            </button>
+            </a>
 
             <div className="relative my-6 flex items-center">
                 <div className="flex-grow border-t border-line" />

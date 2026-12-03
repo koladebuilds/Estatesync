@@ -69,7 +69,7 @@ export default function UnitSetupOnboarding({ activeEstate }) {
                                     className={getInputClasses(errors.unit_type_id)}
                                 >
                                     <option value="">Select a category...</option>
-                                    {lookups.unit_types?.map((type) => (
+                                    {(lookups?.unit_types ?? []).map((type) => (
                                         <option key={type.id} value={type.id}>
                                             {type.name} 
                                         </option>

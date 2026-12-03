@@ -23,9 +23,11 @@ class User extends Authenticatable
         'first_name',
         'last_name',
         'email',
+        'google_id',
+        'avatar',
         'password',
         'account_type',
-        'role_id'
+        'role_id',
     ];
 
     /**
@@ -51,13 +53,13 @@ class User extends Authenticatable
         ];
     }
 
-    public function estates(): BelongstoMany
+    public function estates(): BelongsToMany
     {
         return $this->belongsToMany(Estate::class)->withTimestamps();
     }
 
     public function role()
     {
-        return $this->belongsTo(Role::Class);
+        return $this->belongsTo(Role::class);
     }
 }

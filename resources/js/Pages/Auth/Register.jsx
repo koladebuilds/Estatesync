@@ -4,8 +4,8 @@ import AuthHeader from '@/Components/Auth/AuthHeader';
 import AuthBranding from '@/Components/Auth/AuthBranding';
 import RegisterForm from '@/Components/Auth/RegisterForm';
 
-export default function Register() {
-    const { data, setData, post, processing, errors, reset } = useForm({
+export default function Register({ errors: pageErrors = {} }) {
+    const { data, setData, post, processing, errors: formErrors, reset } = useForm({
         first_name: '',
         last_name: '',
         email: '',
@@ -13,6 +13,8 @@ export default function Register() {
         password_confirmation: '',
         account_type: 'individual',
     });
+
+    const errors = { ...pageErrors, ...formErrors };
 
     const submit = (e) => {
         e.preventDefault();
