@@ -1,165 +1,195 @@
-import React from 'react';
-import { PaperAirplaneIcon, BuildingOffice2Icon } from '@heroicons/react/24/outline';
+import React, { useState } from 'react';
+import { Link } from '@inertiajs/react';
+import { Building2, CheckCircle2, MapPin, Send } from 'lucide-react';
 
-const navigation = {
-    product: [
-        { name: 'Features', href: '#' },
-        { name: 'Pricing', href: '#' },
-        { name: 'Integrations', href: '#' },
-        { name: 'Updates', href: '#' },
-    ],
-    company: [
-        { name: 'About Us', href: '#' },
-        { name: 'Careers', href: '#' },
-        { name: 'Blog', href: '#' },
-        { name: 'Contact Us', href: '#' },
-    ],
-    resources: [
-        { name: 'Help Center', href: '#' },
-        { name: 'Guides', href: '#' },
-        { name: 'Privacy Policy', href: '#' },
-        { name: 'Terms of Service', href: '#' },
-    ],
-    social: [
-        {
-            name: 'Facebook',
-            href: '#',
-            icon: (props) => (
-                <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
-                    <path fillRule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clipRule="evenodd" />
-                </svg>
-            ),
-        },
-        {
-            name: 'Twitter',
-            href: '#',
-            icon: (props) => (
-                <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
-                    <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
-                </svg>
-            ),
-        },
-        {
-            name: 'LinkedIn',
-            href: '#',
-            icon: (props) => (
-                <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
-                    <path fillRule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clipRule="evenodd" />
-                </svg>
-            ),
-        },
-    ],
-};
+const productLinks = [
+    { name: 'Features', href: '#features' },
+    { name: 'Live Overview', href: '#overview' },
+    { name: 'How It Works', href: '#how-it-works' },
+    { name: 'Pricing', href: '#pricing' },
+];
 
 export default function Footer() {
+    const [email, setEmail] = useState('');
+    const [subscribedEmail, setSubscribedEmail] = useState('');
+    const [error, setError] = useState('');
+
+    function handleNewsletterSubmit(e) {
+        e.preventDefault();
+        const trimmed = email.trim();
+
+        if (!trimmed || !trimmed.includes('@')) {
+            setError('Enter a valid work or personal email address.');
+            return;
+        }
+
+        setError('');
+        setSubscribedEmail(trimmed);
+        setEmail('');
+    }
+
     return (
-        <footer className="bg-white border-t border-slate-200" aria-labelledby="footer-heading">
-            <h2 id="footer-heading" className="sr-only">Footer</h2>
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 pb-8">
-                
-             
-                <div className="xl:grid xl:grid-cols-4 xl:gap-8">
-                    
-                  
-                    <div className="space-y-8 xl:col-span-1">
-                    
-                        <div className="flex items-center gap-2">
-                            <BuildingOffice2Icon className="h-8 w-8 text-slate-900" />
-                            <span className="text-xl font-bold text-slate-900 tracking-tight">EstateSync</span>
-                        </div>
-                        <p className="text-sm leading-6 text-slate-600 max-w-xs">
-                            All-in-One estate management platform for modern property managers.
+        <footer
+            className="bg-slate-50 border-t border-slate-200/80"
+            aria-labelledby="footer-heading"
+        >
+            <h2 id="footer-heading" className="sr-only">
+                Footer
+            </h2>
+
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    <div className="lg:col-span-4 space-y-5">
+                        <a
+                            href="#top"
+                            className="inline-flex items-center gap-2.5 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                        >
+                            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-950 text-emerald-400 shadow-sm">
+                                <Building2 className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+                            </span>
+                            <span className="text-lg font-bold tracking-tight text-slate-950">
+                                EstateSync
+                            </span>
+                        </a>
+
+                        <p className="text-sm text-slate-600 leading-relaxed max-w-xs">
+                            Modern estate management software for Naira rent tracking, visitor gate control, and facility maintenance.
                         </p>
-                        <div className="flex space-x-5">
-                            {navigation.social.map((item) => (
-                                <a key={item.name} href={item.href} className="text-slate-400 hover:text-slate-900 transition-colors">
-                                    <span className="sr-only">{item.name}</span>
-                                    <item.icon className="h-5 w-5" aria-hidden="true" />
-                                </a>
-                            ))}
+
+                        <p className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                            <MapPin className="h-3.5 w-3.5 text-emerald-600" strokeWidth={1.75} aria-hidden="true" />
+                            Built for Nigerian Estates & Property Teams
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-8 lg:col-span-4">
+                        <div>
+                            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-950">
+                                Product
+                            </h3>
+                            <ul role="list" className="mt-4 space-y-3">
+                                {productLinks.map((item) => (
+                                    <li key={item.name}>
+                                        <a
+                                            href={item.href}
+                                            className="text-sm text-slate-600 hover:text-slate-950 transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                                        >
+                                            {item.name}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-950">
+                                Account
+                            </h3>
+                            <ul role="list" className="mt-4 space-y-3">
+                                <li>
+                                    <Link
+                                        href={route('login')}
+                                        className="text-sm text-slate-600 hover:text-slate-950 transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                                    >
+                                        Log in
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link
+                                        href={route('register')}
+                                        className="text-sm text-slate-600 hover:text-slate-950 transition-colors rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+                                    >
+                                        Start Free Trial
+                                    </Link>
+                                </li>
+                            </ul>
                         </div>
                     </div>
 
-                  
-                    <div className="mt-16 grid grid-cols-1 md:grid-cols-4 gap-8 xl:col-span-3 xl:mt-0">
-                        
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 md:col-span-3">
-                            <div>
-                                <h3 className="text-sm font-semibold leading-6 text-slate-900">Product</h3>
-                                <ul role="list" className="mt-6 space-y-4">
-                                    {navigation.product.map((item) => (
-                                        <li key={item.name}>
-                                            <a href={item.href} className="text-sm leading-6 text-slate-600 hover:text-slate-900 transition-colors">
-                                                {item.name}
-                                            </a>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                            <div>
-                                <h3 className="text-sm font-semibold leading-6 text-slate-900">Company</h3>
-                                <ul role="list" className="mt-6 space-y-4">
-                                    {navigation.company.map((item) => (
-                                        <li key={item.name}>
-                                            <a href={item.href} className="text-sm leading-6 text-slate-600 hover:text-slate-900 transition-colors">
-                                                {item.name}
-                                            </a>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                            <div className="mt-10 sm:mt-0">
-                                <h3 className="text-sm font-semibold leading-6 text-slate-900">Resources</h3>
-                                <ul role="list" className="mt-6 space-y-4">
-                                    {navigation.resources.map((item) => (
-                                        <li key={item.name}>
-                                            <a href={item.href} className="text-sm leading-6 text-slate-600 hover:text-slate-900 transition-colors">
-                                                {item.name}
-                                            </a>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        </div>
+                    <div className="lg:col-span-4">
+                        <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-950">
+                            Product Updates
+                        </h3>
+                        <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+                            Receive release notes and practical estate management guides.
+                        </p>
 
-                       
-                        <div className="md:col-span-1">
-                            <h3 className="text-sm font-semibold leading-6 text-slate-900">Subscribe to our newsletter</h3>
-                            <p className="mt-2 text-sm leading-6 text-slate-600">
-                                Get updates and tips on estate management.
-                            </p>
-                            <form className="mt-6 sm:flex sm:max-w-md w-full">
-                                <label htmlFor="email-address" className="sr-only">Email address</label>
-                                <div className="relative flex flex-grow items-stretch focus-within:z-10">
+                        {subscribedEmail ? (
+                            <div
+                                role="status"
+                                className="mt-4 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs text-emerald-800 flex items-start gap-2.5"
+                            >
+                                <CheckCircle2
+                                    className="h-4 w-4 text-emerald-600 flex-shrink-0 mt-0.5"
+                                    strokeWidth={1.75}
+                                    aria-hidden="true"
+                                />
+                                <div>
+                                    <p className="font-semibold text-emerald-900">
+                                        Subscribed to EstateSync updates
+                                    </p>
+                                    <p className="mt-0.5 text-emerald-700">
+                                        We will send release notes to {subscribedEmail}.
+                                    </p>
+                                </div>
+                            </div>
+                        ) : (
+                            <form
+                                onSubmit={handleNewsletterSubmit}
+                                noValidate
+                                className="mt-4 space-y-2"
+                            >
+                                <label
+                                    htmlFor="footer-newsletter-email"
+                                    className="block text-xs font-medium text-slate-700"
+                                >
+                                    Email address
+                                </label>
+                                <div className="flex flex-col sm:flex-row gap-2.5">
                                     <input
-                                        type="email"
+                                        id="footer-newsletter-email"
                                         name="email"
-                                        id="email-address"
+                                        type="email"
                                         autoComplete="email"
                                         required
-                                        className="block w-full rounded-l-xl border-0 py-2.5 pl-4 pr-10 text-slate-900 ring-1 ring-inset ring-slate-300 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-slate-900 sm:text-sm sm:leading-6"
-                                        placeholder="Enter your email"
+                                        value={email}
+                                        onChange={(e) => {
+                                            setEmail(e.target.value);
+                                            if (error) {
+                                                setError('');
+                                            }
+                                        }}
+                                        placeholder="manager@estate.ng"
+                                        aria-invalid={Boolean(error)}
+                                        aria-describedby={error ? 'footer-newsletter-error' : undefined}
+                                        className="block w-full flex-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-950 placeholder:text-slate-400 shadow-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
                                     />
+                                    <button
+                                        type="submit"
+                                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-emerald-600 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 flex-shrink-0"
+                                    >
+                                        <span>Subscribe</span>
+                                        <Send className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+                                    </button>
                                 </div>
-                                <button
-                                    type="submit"
-                                    className="relative -ml-px inline-flex items-center gap-x-1.5 rounded-r-xl px-4 py-2.5 text-sm font-semibold text-slate-600 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 transition-colors"
-                                >
-                                    <PaperAirplaneIcon className="h-5 w-5" aria-hidden="true" />
-                                </button>
+                                {error && (
+                                    <p
+                                        id="footer-newsletter-error"
+                                        role="alert"
+                                        className="text-xs font-medium text-rose-600"
+                                    >
+                                        {error}
+                                    </p>
+                                )}
                             </form>
-                        </div>
-
+                        )}
                     </div>
                 </div>
 
-              
-                <div className="mt-16 border-t border-slate-200 pt-8 sm:mt-20 lg:mt-24">
-                    <p className="text-center text-xs leading-5 text-slate-500">
-                        &copy; {new Date().getFullYear()} EstateSync. All rights reserved.
-                    </p>
+                <div className="mt-12 pt-8 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                    <p>&copy; {new Date().getFullYear()} EstateSync. All rights reserved.</p>
+                    <p className="tabular-nums">All pricing displayed in Nigerian Naira (₦).</p>
                 </div>
-
             </div>
         </footer>
     );
