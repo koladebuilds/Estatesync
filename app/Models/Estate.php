@@ -2,14 +2,12 @@
 
 namespace App\Models;
 
-use App\Models\Block;
-use App\Models\Unit;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Estate extends Model
 {
-    //
     protected $fillable = [
         'name',
         'address',
@@ -27,10 +25,8 @@ class Estate extends Model
         return $this->hasMany(Block::class);
     }
 
-    public function units(): Hasmany
+    public function units(): HasMany
     {
         return $this->hasMany(Unit::class);
     }
-
-  
 }

@@ -11,10 +11,17 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (Schema::hasColumn('estates', 'state_id')) {
+            Schema::table('estates', function (Blueprint $table) {
+                $table->dropColumn('state_id');
+            });
+        }
 
-        Schema::table('estates', function (Blueprint $table) {
-            $table->dropColumn('state_id');
-        });
+        if (Schema::hasColumn('estates', 'state')) {
+            Schema::table('estates', function (Blueprint $table) {
+                $table->dropColumn('state');
+            });
+        }
 
         Schema::table('estates', function (Blueprint $table) {
             $table->foreignId('state_id')->constrained('states');

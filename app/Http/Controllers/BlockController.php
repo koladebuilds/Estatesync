@@ -2,19 +2,23 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Block;
 use App\Http\Requests\StoreBlockRequest;
-use Illuminate\Http\Request;
+use App\Models\Block;
+use Illuminate\Http\RedirectResponse;
 
 class BlockController extends Controller
 {
-    //
-    public function store(StoreBlockRequest $request)
+    public function store(StoreBlockRequest $request): RedirectResponse
     {
         $validated = $request->validated();
 
-        Block::create($validated);
+        Block::create([
+            'estate_id' => $validated['estate_id'],
+            'name' => $validated['name'],
+        ]);
 
-        return redirect()->route('dashboard')->with('success', 'Property successfully Configure!');
+        $request->session()->put('active_estate_id', (int) $validated['estate_id']);
+
+        return to_route('dashboard')->with('success', 'Block created successfully!');
     }
 }

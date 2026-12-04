@@ -2,14 +2,12 @@
 
 namespace App\Models;
 
-use App\Models\Block;
-use App\Models\Unit;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Block extends Model
 {
-    //
     protected $fillable = [
         'estate_id',
         'name',

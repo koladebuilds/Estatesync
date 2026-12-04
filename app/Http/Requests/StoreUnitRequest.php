@@ -2,89 +2,87 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
 class StoreUnitRequest extends FormRequest
 {
-  
     public function authorize(): bool
     {
         return true;
     }
 
-   
-   public function rules(): array
+    protected function prepareForValidation(): void
     {
+        $this->merge([
+            'is_new_location' => $this->boolean('is_new_location'),
+        ]);
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function rules(): array
+    {
+        $isNewLocation = $this->boolean('is_new_location');
+
         return [
-            // The master toggle switch
             'is_new_location' => ['required', 'boolean'],
 
-            // ---------------------------------------------------------
-            // SCENARIO A: User is selecting an EXISTING location
-            // ---------------------------------------------------------
             'estate_id' => [
-                'required_if:is_new_location,false', 
-                'nullable', 
+                Rule::requiredIf(! $isNewLocation),
+                'nullable',
                 'integer',
-                // Keep your excellent security check for ownership!
                 Rule::exists('estate_user', 'estate_id')->where(function ($query) {
                     return $query->where('user_id', $this->user()->id);
                 }),
             ],
             'block_id' => [
-                'required_if:is_new_location,false', 
-                'nullable', 
+                Rule::requiredIf(! $isNewLocation),
+                'nullable',
                 'integer',
-                // Keep your check to ensure this block belongs to the selected estate
                 Rule::exists('blocks', 'id')->where(function ($query) {
                     return $query->where('estate_id', $this->input('estate_id'));
                 }),
             ],
 
-            // ---------------------------------------------------------
-            // SCENARIO B: User is typing a NEW location
-            // ---------------------------------------------------------
             'new_estate_name' => [
-                'required_if:is_new_location,true', 
-                'nullable', 
-                'string', 
-                'max:255'
+                Rule::requiredIf($isNewLocation),
+                'nullable',
+                'string',
+                'max:255',
             ],
             'new_block_name' => [
-                'required_if:is_new_location,true', 
-                'nullable', 
-                'string', 
-                'max:255'
+                Rule::requiredIf($isNewLocation),
+                'nullable',
+                'string',
+                'max:50',
             ],
             'new_estate_address' => [
-                'required_if:is_new_location,true', 
-                'nullable', 
-                'string', 
-                'max:255'
+                Rule::requiredIf($isNewLocation),
+                'nullable',
+                'string',
+                'max:255',
             ],
             'new_estate_city' => [
-                'required_if:is_new_location,true', 
-                'nullable', 
-                'string', 
-                'max:255'
+                Rule::requiredIf($isNewLocation),
+                'nullable',
+                'string',
+                'max:100',
             ],
             'new_estate_state_id' => [
-                'required_if:is_new_location,true', 
-                'nullable', 
-                'integer', 
-                'exists:states,id'
+                Rule::requiredIf($isNewLocation),
+                'nullable',
+                'integer',
+                Rule::exists('states', 'id'),
             ],
 
-            // ---------------------------------------------------------
-            // THE UNIT (Always Required)
-            // ---------------------------------------------------------
             'title' => ['required', 'string', 'max:150'],
-            'unit_type_id' => ['required', 'integer', Rule::exists('unit_types', 'id')], 
-            'unit_status_id' => ['required', 'integer', Rule::exists('unit_statuses', 'id')],
+            'unit_type_id' => ['required', 'integer', Rule::exists('unit_types', 'id')],
+            'unit_status_id' => ['nullable', 'integer', Rule::exists('unit_statuses', 'id')],
             'bedrooms' => ['required', 'integer', 'min:0'],
             'bathrooms' => ['required', 'integer', 'min:0'],
+            'floor_number' => ['nullable', 'integer'],
         ];
     }
 }
