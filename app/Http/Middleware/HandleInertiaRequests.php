@@ -2,7 +2,9 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -17,19 +19,35 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
         $user = $request->user() ? $request->user()->load('role') : null;
+        $roleName = $user?->role?->name;
 
-        $activeEstateId = $request->session()->get('active_estate_id');
+        $availableEstates = collect();
+        $activeEstate = null;
 
-        $availableEstates = $user ? $user->estates()->get(['estates.id', 'estates.name']) : collect();
+        if ($user && in_array($roleName, ['Admin', 'Manager'], true)) {
+            $activeEstateId = $request->session()->get('active_estate_id');
 
-        $activeEstate = $activeEstateId ? $availableEstates->firstWhere('id', $activeEstateId) : $availableEstates->first();
+            $availableEstates = $user->estates()->get(['estates.id', 'estates.name']);
 
-        if (! $activeEstateId && $activeEstate) {
-            $request->session()->put('active_estate_id', $activeEstate->id);
-        }
+            $activeEstate = $activeEstateId
+                ? $availableEstates->firstWhere('id', $activeEstateId)
+                : $availableEstates->first();
 
-        if ($activeEstate) {
-            $activeEstate->load('blocks')->loadCount(['blocks', 'units']);
+            if (! $activeEstate && $availableEstates->isNotEmpty()) {
+                $activeEstate = $availableEstates->first();
+            }
+
+            if ($activeEstate && $activeEstateId !== $activeEstate->id) {
+                $request->session()->put('active_estate_id', $activeEstate->id);
+            }
+
+            if ($activeEstate) {
+                $activeEstate
+                    ->load('blocks:id,estate_id,name')
+                    ->loadCount(['blocks', 'units']);
+            }
+        } elseif ($user && $roleName === 'Tenant') {
+            $activeEstate = $this->resolveTenantEstateSummary($user);
         }
 
         return [
@@ -63,27 +81,83 @@ class HandleInertiaRequests extends Middleware
         ];
     }
 
-    private function getAllowedMenus($user): array
+    /**
+     * Resolve minimal read-only estate info for a Tenant from their active tenancy.
+     *
+     * @return array{id: int, name: string}|null
+     */
+    private function resolveTenantEstateSummary(User $user): ?array
     {
-        if (! $user || ! isset($user->role->name)) {
+        $estate = DB::table('tenancies')
+            ->join('units', 'tenancies.property_id', '=', 'units.id')
+            ->join('estates', 'units.estate_id', '=', 'estates.id')
+            ->leftJoin('tenancy_statuses', 'tenancies.tenancy_status_id', '=', 'tenancy_statuses.id')
+            ->where('tenancies.user_id', $user->id)
+            ->where(function ($query): void {
+                $query->whereRaw("LOWER(tenancy_statuses.name) = 'active'")
+                    ->orWhere(function ($fallback): void {
+                        $fallback->whereNull('tenancies.move_out_date')
+                            ->whereRaw("LOWER(COALESCE(tenancy_statuses.name, '')) NOT IN ('ended', 'terminated', 'expired', 'cancelled', 'inactive')");
+                    });
+            })
+            ->orderByRaw("CASE WHEN LOWER(COALESCE(tenancy_statuses.name, '')) = 'active' THEN 0 ELSE 1 END")
+            ->orderByDesc('tenancies.move_in_date')
+            ->orderByDesc('tenancies.id')
+            ->select(['estates.id', 'estates.name'])
+            ->first();
+
+        if (! $estate) {
+            return null;
+        }
+
+        return [
+            'id' => (int) $estate->id,
+            'name' => (string) $estate->name,
+        ];
+    }
+
+    /**
+     * @return list<string>
+     */
+    private function getAllowedMenus(?User $user): array
+    {
+        $role = $user?->role?->name;
+
+        if (! $role) {
             return [];
         }
-        $role = $user->role->name;
 
-        $menus = ['Dashboard', 'Maintenance', 'Gate Passes', 'Settings'];
-
-        if (in_array($role, ['Admin', 'Manager'])) {
-            $menus = array_merge($menus, ['Users', 'Tenants', 'Tenancies']);
+        if (in_array($role, ['Admin', 'Manager'], true)) {
+            return [
+                'Dashboard',
+                'Properties',
+                'Users',
+                'Tenants',
+                'Tenancies',
+                'Maintenance',
+                'Invoices',
+                'Payments',
+                'Gate Passes',
+                'Reports',
+                'Settings',
+            ];
         }
 
-        if (in_array($role, ['Admin', 'Manager', 'Tenant'])) {
-            $menus[] = 'Properties';
+        if ($role === 'Tenant') {
+            return [
+                'Dashboard',
+                'Payments',
+                'Gate Passes',
+                'Maintenance',
+                'Settings',
+            ];
         }
 
-        if (in_array($role, ['Admin', 'Manager', 'Tenant'])) {
-            $menus[] = 'Payments';
-        }
-
-        return $menus;
+        return [
+            'Dashboard',
+            'Maintenance',
+            'Gate Passes',
+            'Settings',
+        ];
     }
 }

@@ -1,90 +1,74 @@
 import React from 'react';
-import { Head, usePage } from '@inertiajs/react';
-
-
-import Sidebar from '@/Components/Dashboard/Sidebar';
-import TopNav from '@/Components/Dashboard/TopNav';
-import StatCards from '@/Components/Dashboard/StatCards';
-import RevenueChart from '@/Components/Dashboard/RevenueChart';
-import MaintenanceList from '@/Components/Dashboard/MaintenanceList';
-import RecentPayments from '@/Components/Dashboard/RecentPayments';
+import { usePage } from '@inertiajs/react';
+import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import AdminDashboard from '@/Components/Dashboard/AdminDashboard';
+import TenantDashboard from '@/Components/Dashboard/TenantDashboard';
 import EstateSetupOnboarding from './Onboarding/EstateSetupOnboarding';
 import BlockSetupOnboarding from './Onboarding/BlockSetupOnboarding';
 import UnitSetupOnboarding from './Onboarding/UnitSetupOnboarding';
 
-export default function Dashboard() {
-
+export default function Dashboard({
+    dashboard_role = null,
+    admin_dashboard = null,
+    tenant_dashboard = null,
+}) {
     const { auth, workspace } = usePage().props;
-    const user = auth.user;
+    const user = auth?.user;
+    const roleName = user?.role?.name;
+    const activeEstate = workspace?.active_estate ?? null;
 
-    const activeEstate = workspace.active_estate;
-   
-    const showFinancials = ['Admin', 'Manager'].includes(user.role.name);
+    // 3-step estate onboarding triggers strictly for Admin/Owner accounts—never for Tenants or Staff.
+    const isAdmin = roleName === 'Admin';
 
-    if(!activeEstate){
-        return <EstateSetupOnboarding/>;
+    if (isAdmin && !activeEstate) {
+        return <EstateSetupOnboarding />;
     }
 
-    if(activeEstate.blocks_count === 0){
+    if (isAdmin && activeEstate.blocks_count === 0) {
         return <BlockSetupOnboarding activeEstate={activeEstate} />;
     }
 
-    if(activeEstate.units_count === 0){
+    if (isAdmin && activeEstate.units_count === 0) {
         return <UnitSetupOnboarding activeEstate={activeEstate} />;
     }
 
+    const effectiveRole = dashboard_role ?? roleName?.toLowerCase();
+
+    if (effectiveRole === 'tenant') {
+        return (
+            <AuthenticatedLayout
+                title="Resident Dashboard"
+                subtitle="Your residence, rent balance, gate passes, and maintenance updates"
+            >
+                <TenantDashboard data={tenant_dashboard} user={user} />
+            </AuthenticatedLayout>
+        );
+    }
+
+    if (effectiveRole === 'admin' || effectiveRole === 'manager') {
+        return (
+            <AuthenticatedLayout
+                title="Dashboard"
+                subtitle="Active estate operations, collections, and maintenance overview"
+            >
+                <AdminDashboard data={admin_dashboard} activeEstate={activeEstate} user={user} />
+            </AuthenticatedLayout>
+        );
+    }
 
     return (
-        
-        <div className="flex h-screen bg-[#f8f9fa] font-sans overflow-hidden">
-            <Head title="Dashboard" />
-
-            <Sidebar/>
-
-            <div className="flex-1 flex flex-col min-w-0">
-      
-                <TopNav user={user} />
-
-                <main className="flex-1 overflow-y-auto pb-12">
-                    <div className="max-w-[1600px] mx-auto p-6 lg:p-8">
-                        
-                        <header className="mb-8 flex justify-between items-end">
-                            <div>
-                                <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Overview</h1>
-                                <p className="text-sm text-gray-500 mt-1">
-                                   Welcome back, {user?.first_name || 'Admin'}. Here is what's happening today.
-                                </p>
-                                <p>
-                                    {/* {JSON.stringify(usePage().props)} */}
-                                </p>
-                            </div>
-                            
-                            {showFinancials && (
-                                <button className="hidden sm:flex bg-gray-900 hover:bg-black text-white px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors shadow-sm items-center gap-2">
-                                    + Add New
-                                </button>
-                            )}
-                        </header>
-
-                        <StatCards role={user.role} />
-
-                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
-                            
-                            <div className={`space-y-6 ${showFinancials ? 'lg:col-span-8' : 'lg:col-span-12'}`}>
-                                {showFinancials && <RevenueChart />}
-                                <MaintenanceList role={user.role.name} />
-                            </div>
-
-                            {showFinancials && (
-                                <div className="lg:col-span-4 flex flex-col">
-                                    <RecentPayments />
-                                </div>
-                            )}
-
-                        </div>
-                    </div>
-                </main>
+        <AuthenticatedLayout title="Dashboard" subtitle="EstateSync workspace overview">
+            <div className="mx-auto mt-8 max-w-xl rounded-2xl border border-line bg-surface p-8 text-center shadow-sm dark:shadow-none">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-brass">
+                    Staff Workspace
+                </p>
+                <h2 className="mt-2 text-xl font-bold text-ink">
+                    Welcome back, {user?.first_name || 'Team Member'}
+                </h2>
+                <p className="mt-2 text-sm text-ink-muted">
+                    Use the sidebar to access your assigned maintenance and gate-pass operations.
+                </p>
             </div>
-        </div>
+        </AuthenticatedLayout>
     );
 }
